@@ -1,6 +1,8 @@
 # Key Press App
 
-This project simulates pressing the F16 key every minute and maintains a counter of how many times it has been pressed. It also includes a graphical user interface (GUI) to display the counter.
+This project simulates pressing the F16 key every minute (to avoid idle/"away" status in apps like Teams/Slack) and maintains a counter of how many times it has been pressed. It also includes a graphical user interface (GUI) to display the counter.
+
+F13-F24 have no default Windows binding, but they can collide with macros from keyboards, tablets, or presentation clickers that use that range. If you notice unexpected side effects, change `ACTIVITY_KEY` in `src/keypress.py` to another key in that range (e.g. `Key.f24`).
 
 ## Features
 

@@ -3,29 +3,35 @@ import time
 from pynput.keyboard import Controller, Key
 import tkinter as tk
 
-def press_f16_every_minute_with_counter():
+# Tecla usada para simular actividad. F13-F24 no tienen binding nativo en Windows,
+# pero pueden chocar con macros de teclado/tablet/clickers de presentacion que
+# usen ese rango. Si F16 da problemas, prueba con Key.f24.
+ACTIVITY_KEY = Key.f16
+
+def press_key_every_minute_with_counter():
     global counter
     keyboard = Controller()
     while True:
-        keyboard.press(Key.f16)
-        keyboard.release(Key.f16)
+        keyboard.press(ACTIVITY_KEY)
+        keyboard.release(ACTIVITY_KEY)
         counter += 1
-        print(f"F16 key pressed {counter} times")
+        print(f"{ACTIVITY_KEY} pressed {counter} times")
         time.sleep(60)
 
 def show_counter():
     root = tk.Tk()
-    root.title("F16 Key Press Counter")
-    counter_label = tk.Label(root, text="F16 Key Pressed: 0", font=("Helvetica", 16))
+    root.title("Key Press Counter")
+    counter_label = tk.Label(root, text="Key Pressed: 0", font=("Helvetica", 16))
     counter_label.pack(pady=20)
 
     def update_counter():
-        while True:
-            counter_label.config(text=f"F16 Key Pressed: {counter}")
-            root.update_idletasks()
-            time.sleep(1)
+        counter_label.config(text=f"Key Pressed: {counter}")
+        root.after(1000, update_counter)
+
+    update_counter()
+    root.mainloop()
 
 if __name__ == "__main__":
     counter = 0
     Thread(target=show_counter, daemon=True).start()
-    press_f16_every_minute_with_counter()
+    press_key_every_minute_with_counter()
